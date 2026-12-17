@@ -1,5 +1,5 @@
 import os
-
+from prometheus_fastapi_instrumentator import Instrumentator
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -11,6 +11,11 @@ from database import get_connection
 load_dotenv()
 
 app = FastAPI(title="Employee Management System")
+Instrumentator().instrument(app).expose(
+    app,
+    endpoint="/metrics",
+    include_in_schema=False,
+)
 cors_origins = [
     origin.strip()
     for origin in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")

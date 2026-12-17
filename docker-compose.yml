@@ -1,0 +1,18 @@
+services:
+  backend:
+    build: ./emp_cloud
+    image: susmi415/backend:v1
+    container_name: employee-backend
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build: ./emp_cloud/frontend
+    image: susmi415/frontend:v1
+    container_name: employee-frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    restart: unless-stopped
